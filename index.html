@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid-Month Challenge Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #4f46e5;
+    --accent-light: #eef2ff;
+    --accent-mid: #818cf8;
+    --brand: #1a1a2e;
+    --success: #059669;
+    --success-light: #ecfdf5;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-label: #f1f5f9;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    background: var(--brand);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(79,70,229,0.25);
+    color: var(--accent-mid);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .page-header h1 {
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -.02em;
+  }
+  .page-header p { font-size: 14px; color: #94a3b8; max-width: 480px; margin: 0 auto; }
+
+  .progress-wrap { background: var(--brand); padding: 0 1.5rem 1.5rem; }
+  .progress-track { max-width: 680px; margin: 0 auto; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-bottom: 8px; }
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 100px; width: 0%; transition: width .4s ease; }
+
+  .form-body { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  .section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-label);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-num.final { background: var(--brand); }
+  .section-meta .slabel { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+  .section-meta h2 { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .section-body { padding: 1.5rem; }
+
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 7px; }
+  .field-label .req { color: var(--danger); margin-left: 3px; }
+  .field-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; margin-top: -4px; }
+
+  input[type=text], input[type=number], textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: #fff;
+    transition: border .15s, box-shadow .15s;
+    -webkit-appearance: none;
+  }
+  input[type=text]:focus, input[type=number]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+  textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer; font-size: 14px; color: var(--text-primary);
+    transition: all .15s; user-select: none;
+  }
+  .radio-opt:hover { border-color: var(--accent); background: var(--accent-light); }
+  .radio-opt input[type=radio] { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .radio-dot::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: #fff; opacity: 0; transition: opacity .15s;
+  }
+  .radio-opt.checked { border-color: var(--accent); background: var(--accent-light); }
+  .radio-opt.checked .radio-dot { border-color: var(--accent); background: var(--accent); }
+  .radio-opt.checked .radio-dot::after { opacity: 1; }
+
+  .num-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .num-grid { grid-template-columns: 1fr; } }
+  .num-prefix { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+  .scale-note {
+    background: var(--accent-light); border: 1px solid #c7d2fe;
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 13px; color: #3730a3;
+    margin-bottom: 1.25rem;
+  }
+  .scale-item { margin-bottom: 1.5rem; }
+  .scale-item:last-child { margin-bottom: 0; }
+  .scale-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .scale-q { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 10px; display: flex; gap: 8px; }
+  .q-num {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-label); border: 1px solid var(--border);
+    font-size: 11px; font-weight: 600; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .scale-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale-btn {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 4px; text-align: center; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    background: #fff; transition: all .15s; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .scale-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .scale-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .scale-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+  .scale-labels span { font-size: 11px; color: var(--text-muted); }
+
+  .callout {
+    background: #fefce8; border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 16px; font-size: 13px; color: #92400e;
+    margin-bottom: 1.25rem; line-height: 1.5;
+  }
+  .callout strong { color: #78350f; font-weight: 600; }
+
+  .submit-section {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    padding: 1.5rem;
+  }
+  .submit-note { font-size: 13px; color: var(--text-muted); margin-bottom: 1rem; text-align: center; }
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: background .15s, transform .1s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .submit-btn:hover { background: #4338ca; }
+  .submit-btn:active { transform: scale(.99); }
+  .submit-btn:disabled { background: var(--text-muted); cursor: not-allowed; transform: none; }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin .65s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-banner {
+    display: none;
+    background: var(--danger-light); border: 1px solid #fca5a5;
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 13px; color: var(--danger);
+    margin-top: 12px; text-align: center;
+  }
+
+  .success-screen {
+    display: none; max-width: 680px; margin: 0 auto;
+    padding: 4rem 1.25rem; text-align: center;
+  }
+  .success-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--success-light); border: 2px solid #6ee7b7;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem; font-size: 32px; color: var(--success);
+  }
+  .success-screen h2 { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+  .success-screen p { font-size: 14px; color: var(--text-secondary); max-width: 380px; margin: 0 auto; }
+
+  @media (max-width: 600px) {
+    .page-header { padding: 2rem 1.25rem 1.5rem; }
+    .section-body { padding: 1.25rem; }
+    .section-head { padding: 1rem 1.25rem; }
+    .scale-btn { padding: 9px 2px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <span class="eyebrow">Benefides Technologies</span>
+  <h1>Mid-Month Challenge Review</h1>
+  <p>Self-assessment form — please answer all sections honestly and thoughtfully.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track">
+    <div class="progress-meta">
+      <span id="progressLabel">Getting started</span>
+      <span id="progressPct">0% complete</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<main id="formMain">
+<form id="reviewForm" novalidate>
+<div class="form-body">
+
+  <!-- S1 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-meta">
+        <div class="slabel">Section 1</div>
+        <h2>Employee Information</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label class="field-label">Full name <span class="req">*</span></label>
+        <input type="text" name="fullName" placeholder="e.g. Sarah Al Mansouri" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field-label">Team <span class="req">*</span></label>
+        <div class="radio-group" id="teamGroup">
+          <label class="radio-opt" id="ro_enterprise">
+            <input type="radio" name="team" value="Enterprise Team">
+            <span class="radio-dot"></span> Enterprise Team
+          </label>
+          <label class="radio-opt" id="ro_smb">
+            <input type="radio" name="team" value="SMB Team">
+            <span class="radio-dot"></span> SMB Team
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Role <span class="req">*</span></label>
+        <input type="text" name="role" placeholder="e.g. Sales Executive" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-meta">
+        <div class="slabel">Section 2</div>
+        <h2>Self-Assessment</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="scale-note">&#9432;&nbsp; Rate yourself honestly — 1 = Strongly disagree &nbsp;·&nbsp; 5 = Strongly agree</div>
+      <div id="scaleContainer"></div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-meta">
+        <div class="slabel">Section 3</div>
+        <h2>Contribution Assessment</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="num-grid">
+        <div class="field">
+          <label class="field-label">Customer meetings conducted</label>
+          <input type="number" name="meetings" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label class="field-label">Opportunities generated</label>
+          <input type="number" name="opportunities" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label class="field-label">Pipeline value generated</label>
+          <input type="number" name="pipeline" placeholder="0" min="0">
+          <div class="num-prefix">Amount in AED</div>
+        </div>
+        <div class="field">
+          <label class="field-label">GP value influenced / closed</label>
+          <input type="number" name="gp" placeholder="0" min="0">
+          <div class="num-prefix">Amount in AED</div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label class="field-label">Joint customer meeting participations</label>
+        <input type="number" name="jointMeetings" placeholder="0" min="0" style="max-width:200px">
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-meta">
+        <div class="slabel">Section 4</div>
+        <h2>Teamwork &amp; Ownership</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label class="field-label">What was your biggest contribution to the team this challenge?</label>
+        <textarea name="biggestContribution" placeholder="Describe your most impactful contribution..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">How did you support another team member?</label>
+        <textarea name="teamSupport" placeholder="Share a specific example..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Describe one opportunity where teamwork helped progress a deal.</label>
+        <textarea name="teamworkDeal" placeholder="Walk us through the situation..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What specific opportunity or customer engagement are you most proud of this month?</label>
+        <textarea name="proudMoment" placeholder="Tell us what happened and why it stands out..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-meta">
+        <div class="slabel">Section 5</div>
+        <h2>Improvement &amp; Feedback</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label class="field-label">What is one thing you could have done better?</label>
+        <textarea name="improvement" placeholder="Be honest — this helps us grow together..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What is the biggest challenge preventing you from achieving better results?</label>
+        <textarea name="challenge" placeholder="Internal, external, or both..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What support do you need from management?</label>
+        <textarea name="managementSupport" placeholder="Be specific — what would actually help?"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What recommendations do you have to improve teamwork and performance?</label>
+        <textarea name="recommendations" placeholder="Share your ideas freely..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-num final">&#9733;</div>
+      <div class="section-meta">
+        <div class="slabel">Final Question</div>
+        <h2>Leadership Perspective</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="callout">
+        <strong>Most important question.</strong> Think carefully before answering — your perspective here carries real weight in shaping the team's direction.
+      </div>
+      <div class="field">
+        <label class="field-label">If you were the Team Lead, what are the top 3 actions you would take to help your team achieve its targets?</label>
+        <div class="field-hint">List them clearly — be bold, be specific.</div>
+        <textarea name="leaderActions" placeholder="1. &#10;2. &#10;3. " style="min-height:130px"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-section">
+    <p class="submit-note">All responses are saved securely to a private spreadsheet.</p>
+    <button type="submit" class="submit-btn" id="submitBtn">Submit Review</button>
+    <div class="error-banner" id="errorBanner">⚠️ Something went wrong. Please check your connection and try again.</div>
+  </div>
+
+</div>
+</form>
+</main>
+
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <h2>Review submitted</h2>
+  <p>Your responses have been saved. Thank you for completing the mid-month challenge review — your input makes a difference.</p>
+</div>
+
+<script>
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw83JlUni2ey3v3neVEaFHc4ciZCkATXMQpBaNBqwaJGLMYpDg4tOAcbEyscBIrEC8Xow/exec';
+
+const scaleQuestions = [
+  { key: 'q1_daily_targets',  text: 'I consistently achieved my daily activity targets.' },
+  { key: 'q2_new_opps',       text: 'I actively contributed to generating new business opportunities.' },
+  { key: 'q3_follow_up',      text: 'I maintained regular follow-up on my assigned opportunities.' },
+  { key: 'q4_ownership',      text: 'I took ownership of my commitments without requiring repeated follow-up.' },
+  { key: 'q5_team_support',   text: 'I actively supported other team members when needed.' },
+  { key: 'q6_sharing',        text: 'I shared leads, contacts, opportunities, or ideas with the team.' },
+  { key: 'q7_teamwork',       text: 'I contributed positively to teamwork and team discussions.' },
+  { key: 'q8_outcomes',       text: 'I focused on business outcomes rather than activities alone.' },
+  { key: 'q9_urgency',        text: 'I demonstrated urgency and commitment towards achieving team targets.' },
+  { key: 'q10_owner_mindset', text: 'I behaved like an owner of the business and not just an employee.' }
+];
+
+const scaleState = {};
+scaleQuestions.forEach(q => scaleState[q.key] = null);
+
+const sc = document.getElementById('scaleContainer');
+scaleQuestions.forEach((q, i) => {
+  const d = document.createElement('div');
+  d.className = 'scale-item';
+  d.innerHTML = (i > 0 ? '<hr class="scale-divider">' : '') + `
+    <div class="scale-q"><span class="q-num">${i+1}</span><span>${q.text}</span></div>
+    <div class="scale-btns" id="sb_${i}">
+      ${[1,2,3,4,5].map(n=>`<div class="scale-btn" data-qi="${i}" data-k="${q.key}" data-v="${n}">${n}</div>`).join('')}
+    </div>
+    <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+  `;
+  sc.appendChild(d);
+});
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.scale-btn');
+  if (!btn) return;
+  const {qi, k, v} = btn.dataset;
+  scaleState[k] = v;
+  document.querySelectorAll(`.scale-btn[data-qi="${qi}"]`).forEach(b => b.classList.toggle('selected', b.dataset.v === v));
+  updateProgress();
+});
+
+document.querySelectorAll('.radio-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const val = opt.querySelector('input[type=radio]').value;
+    opt.querySelector('input[type=radio]').checked = true;
+    document.querySelectorAll('#teamGroup .radio-opt').forEach(o => o.classList.remove('checked'));
+    opt.classList.add('checked');
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const fd = new FormData(document.getElementById('reviewForm'));
+  let filled = 0, total = 13;
+  if ((fd.get('fullName')||'').trim()) filled++;
+  if (fd.get('team')) filled++;
+  if ((fd.get('role')||'').trim()) filled++;
+  scaleQuestions.forEach(q => { if (scaleState[q.key] !== null) filled++; });
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '% complete';
+  document.getElementById('progressLabel').textContent = pct === 100 ? 'Ready to submit' : pct > 60 ? 'Almost done' : pct > 20 ? 'Keep going' : 'Getting started';
+}
+
+document.getElementById('reviewForm').addEventListener('input', updateProgress);
+
+document.getElementById('reviewForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+
+  if (!(fd.get('fullName')||'').trim()) { alert('Please enter your full name.'); return; }
+  if (!fd.get('team')) { alert('Please select your team.'); return; }
+  if (!(fd.get('role')||'').trim()) { alert('Please enter your role.'); return; }
+  if (scaleQuestions.some(q => scaleState[q.key] === null)) {
+    alert('Please rate all 10 self-assessment items before submitting.');
+    document.getElementById('scaleContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  const payload = {
+    timestamp: new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai' }),
+    full_name: fd.get('fullName'),
+    team: fd.get('team'),
+    role: fd.get('role'),
+    ...Object.fromEntries(scaleQuestions.map(q => [q.key, scaleState[q.key]])),
+    meetings: fd.get('meetings') || '0',
+    opportunities: fd.get('opportunities') || '0',
+    pipeline_aed: fd.get('pipeline') || '0',
+    gp_aed: fd.get('gp') || '0',
+    joint_meetings: fd.get('jointMeetings') || '0',
+    biggest_contribution: fd.get('biggestContribution'),
+    team_support: fd.get('teamSupport'),
+    teamwork_deal: fd.get('teamworkDeal'),
+    proud_moment: fd.get('proudMoment'),
+    improvement: fd.get('improvement'),
+    biggest_challenge: fd.get('challenge'),
+    management_support: fd.get('managementSupport'),
+    recommendations: fd.get('recommendations'),
+    leader_actions: fd.get('leaderActions')
+  };
+
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('errorBanner');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Submitting...';
+  err.style.display = 'none';
+
+  try {
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+    document.getElementById('formMain').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch(ex) {
+    btn.disabled = false;
+    btn.innerHTML = 'Submit Review';
+    err.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
